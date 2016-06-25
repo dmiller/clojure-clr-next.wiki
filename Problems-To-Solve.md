@@ -1,4 +1,4 @@
-# Compiler hell
+## Compiler hell
 
 The current ClojureCLR was implemented to be as close to the ClojureJVM compiler as possible.  This was a good choice for the first version.  However, accommodating the differences the JVM and CLR has led to some real kludges.  Over time, it has become increasingly difficult to translate significant change in the ClojureJVM to ClojureCLR.
 
@@ -19,25 +19,35 @@ In addition, some of the problems pointed in the [Clojure-in-Clojure](http://dev
 * "current code modifies environment to e.g. tag things as closed-over could turn into query against child tree"
 ** We will move to immutable/functional.
 
-# Working with types
+## Working with types
+
+The CLR type system has features that are significant extensions of what the JVM has to offer.  These include value types, true generic types, and unsigned integral types.  In addition, type identities are assembly based rather than classloader based.
+
+### Handling types
+
+Type names and type lookup are significantly more complicated.  We had to implement a reader extension to provide |-quoted symbols to serve as type names.  However, we are still using the native CLR type naming syntax which includes nastiness such as having to provide type argument counts for realized generic types and fully-qualified typenames.  There are also known problems with type lookup inefficiencies.
+
+We need a simplified type naming syntax that ties into `ns` form definitions, removes the need for type argument counts when generic types are instantiated, and supports import/alias of namespaces for typenames.  In addition, `ns` should support assembly loading.  We need to fully specify lookup rules for assembly loading.  
+
+### Value types must be first-class
+
+For full efficiency, value types need to be first-class. This requires improved type flow analysis and better handling of value-type typed parameters.  (See below for primitive interfaces in relation to this.)  The Arcadia project has the most experience with these requirements.
+
+### Generic types must be first-class
+
+Because the JVM erases generics, they really don't exist from the ClojureJVM viewpoint.  Not so in the CLR: generic types are significant.  We need the ability to work with generic types with type parameters when defining types.  The immutable, persistent data structures that are the meat of the Clojure datatypes need to be genericized.  We should get rid of the ODL typing for primitive IFn interfaces in favor of Func<...> interfaces.  Static linking should allow more specific typing.
+TBD
+
+## Get rid of faked Java data structure implementations
+
+They are just embarassing, a cheap concession to actual thought and reworking of code.
+
+## Resolve some semantics issues
+
+## Reconsider DLR usage
 
 TBD
 
-# Protocols top-to-bottom?
+## Protocols top-to-bottom?
 
 TBD
-
-# Handling types
-
-## Improving handling of assemblies
-
-## Value types first-class
-
-## Generic types first-class
-
-TBD
-
-# Get rid of faked Java implementations
-
-TBD
-
