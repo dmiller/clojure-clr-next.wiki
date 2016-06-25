@@ -44,10 +44,12 @@ They are just embarassing, a cheap concession to actual thought and reworking of
 
 ## Resolve some semantics issues
 
+Consider what auto-promotion to long means when we have ulongs for which it does not work.  Consider handling of all the unsigned integral types and decimals.  Make Char consistent (integral or not).  Make sure value types are properly handled anyplace primitive types are mentioned.
+
 ## Reconsider DLR usage
 
-TBD
+The DLR serves several purposes.  One is the use of its mechanism for matching arguments to parameters for method selection. The other purpose is dynamic callsites.  For method selection, we should define the rules for argument matching more carefully, then decide whether we need all the complication of the DLR machinery to accomplish it.  Dynamic callsites are very nice, but we should benchmark simpler solutions to see if we need all the complexity of the DLR to handle it.
 
 ## Protocols top-to-bottom?
 
-TBD
+ClojureScript did it.  Do we want to rework the guts to this extent?
