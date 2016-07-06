@@ -7,12 +7,12 @@ current code modifies environment to e.g. tag things as closed-over  ...
 could turn into query against child tree  
 in any case, will need to take and return environment (in addition to returning expression object)
 
-There are a number of global variables used in the compiler that are actually Vars, used to pass around environment.
+There are a number of global variables used in the compiler that are actually `Var`s, used to pass around environment.
 Here is an analysis.
 
 ## Communication with ClojureCLR user environment
 
-Some of the Vars have names and are visible to the ClojureCLR user.
+Some of the `Var`s have names and are visible to the ClojureCLR user.
 
 * `CompileFilesVar`  = `*compile-files*`
 
@@ -25,18 +25,27 @@ Not used directly in the compiler.  We are compiling _because_ this has been set
 > Used in `InvokeExpr` to detect forms of the form `(instance? X Y)`  
 Why do we not just consider this a primitive?
 
-CompilePathVar = *compile-path*
-	Bound in BootstrapOmpile.Compile.Main and SimpleConsole.
-	Main.clj: bound at startup time
-	Used in GenContext, GenClass
+* `CompilePathVar` = `*compile-path*`
 
-CompileVar = “compile”
-	Used in BootstrapCompile to invoke the clojure.core/compile.
+> Bound in `BootstrapCompile.Compile.Main` and `SimpleConsole`.  
+Bound in `main.clj` at startup time  
+Used in `GenContext`, `GenClass`
 
-SourceVar = *source-path*
-	Not found in .clj code, despite having a name.
-	Used in DefExpr, HostExpr, InvokeExpr, RecurExpr, Compiler.AnalyzeSymbol
-	Bound in Compiler.compile and Compiler.load
+* `CompileVar` = `compile`
+
+> Used in `BootstrapCompile` to invoke `clojure.core/compile`.
+
+## Compiler context
+
+Many of the `Var`'s do not have names.  They are threadbound in various places, often the start of compilation or in the scopes of `FnExpr`s and `NewInstanceExpr`s  (or their corresponding methods).  Some are bound to pass a single piece of information. Some are just flags.  Some are bound to collections and then set to updated collections.
+
+### Source designations
+
+* `SourceVar` = `*source-path*`
+
+> Not found in .clj code, despite having a name.  
+Used in DefExpr, HostExpr, InvokeExpr, RecurExpr, Compiler.AnalyzeSymbol  
+Bound in `Compiler.compile` and `Compiler.load`
 
 SourceFileVar = *file*
 	*file* used in clojure.core/throw-if, clojure.core/validate-fields  (error messages)
