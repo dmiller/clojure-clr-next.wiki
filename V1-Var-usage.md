@@ -70,30 +70,28 @@ Bound in `Compiler.eval`, `Compiler.Compile1`, `Compiler.AnalyzeSeq`
 `Compiler.AnalyzeSeq`  
 Bound in `Compiler.eval`, `Compiler.Compile1`, `Compiler.AnalyzeSeq`
 
-MethodVar
-Used in FnExpr, FnMethod, LetEsxpr, NewInstanceExpr, NewInstanceMethod, ObjMethod
-	Compiler.RegisterLocalInternal (modifies the method)
-	Compiler.GetAndIncLocalNum (modifies the method)
-	Compiler.ReferenceLocal (modifies the method)
-Bound in FnMethod, NewInstanceMethod, ObjMethod, Compiler.Compile
+* `MethodVar`
 
-LocalEnvVar
-	Used in HostExpr, Compiler.MacroexpandSeq1, ReferenceLocal
-	Bound in FnMethod, LetExpr, LetFnExpr, NewInstanceExpr, 
-NewInstanceMethod, TryExpr,
-		Compiler.Compile,
-	Set in Compiler.RegisterLocalInternal
+> Used in `FnExpr`, `FnMethod`, `LetExpr`, `NewInstanceExpr`, `NewInstanceMethod`, `ObjMethod`, `Compiler.RegisterLocalInternal` (modifies the method), `Compiler.GetAndIncLocalNum` (modifies the method), 	`Compiler.ReferenceLocal` (modifies the method)  
+Bound in `FnMethod`, `NewInstanceMethod`, `ObjMethod`, `Compiler.Compile`
 
-NextLocalNumVar
-	Used in Compiler.GetAndIncLocalNum
-	Bound in FnMethod, LetExpr, LetFnExpr, NewInstanceMethod, TryExpr,
-		Compiler.Compile
-	Set in Compiler.GetAndIncLocalNum
+* `LocalEnvVar`
 
-LoopLocalsVar
-	Used in RecurExpr
-	Bound in FnMethod, LetExpr, NewInstanceMethod, Compiler.Compile
-	Set in FnMethod, LetExpr, NewInstanceMethod
+> Used in `HostExpr`, `Compiler.MacroexpandSeq1`, `ReferenceLocal`  
+Bound in `FnMethod`, `LetExpr`, `LetFnExpr`, `NewInstanceExpr`, `NewInstanceMethod`, `TryExpr`,	`Compiler.Compile`  
+Set in `Compiler.RegisterLocalInternal`
+
+* `NextLocalNumVar`
+
+> Used in `Compiler.GetAndIncLocalNum`  
+Bound in `FnMethod`, `LetExpr`, `LetFnExpr`, `NewInstanceMethod`, `TryExpr`, `Compiler.Compile`  
+Set in `Compiler.GetAndIncLocalNum`
+
+* `LoopLocalsVar`
+
+> Used in `RecurExpr`  
+Bound in `FnMethod`, `LetExpr`, `NewInstanceMethod`, `Compiler.Compile`  
+Set in `FnMethod`, `LetExpr`, `NewInstanceMethod`
 
 LoopLabelVar
 	Used in RecurExpr
