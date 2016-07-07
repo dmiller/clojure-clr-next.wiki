@@ -93,59 +93,68 @@ Set in `Compiler.GetAndIncLocalNum`
 Bound in `FnMethod`, `LetExpr`, `NewInstanceMethod`, `Compiler.Compile`  
 Set in `FnMethod`, `LetExpr`, `NewInstanceMethod`
 
-LoopLabelVar
-	Used in RecurExpr
-	Bound in FnMethod, LetExpr, NewInstanceMethod, ObjMethod
+* `LoopLabelVar`
 
-InTryBlockVar
-	Used in Compiler.InTailCall
-	Bound in TryExpr
+> Used in `RecurExpr`  	
+Bound in `FnMethod`, `LetExpr`, `NewInstanceMethod`, `ObjMethod`  
 
-InCatchFinallyVar
-Used in TryExpr, Compiler.CloseOver
-	Bound in TryExpr
+* `InTryBlockVar`
 
-NoRecurVar
-Used in RecurExpr	
-Bound in FnExpr, LetExpr, NewInstanceExpr, TryExpr
+> Used in `Compiler.InTailCall`  
+Bound in `TryExpr`
 
-VarsVar
-	Used in FnExpr, NewInstanceExpr, Compiler.Compile1, Compiler.RegisterVar
-Bound in FnExpr, NewInstanceExpr, Compiler.Compile
-Set in Compiler.RegisterVar
+* `InCatchFinallyVar`
 
-ConstantsVar
-	Used in FnExpr, NewInstanceExpr. Compiler.Compile1, Compiler.RegisterConstant
-	Bound in FnExpr, NewInstanceExpr, Compiler.Compile, 
-	Set in Compiler.RegisterConstant
+> Used in `TryExpr`, `Compiler.CloseOver`  
+Bound in `TryExpr`
 
-ConstantIdsVar
-	Bound in FnExpr, NewInstanceExpr, Compiler.Compile
-	Set in Compiler.RegisterConstant
+* `NoRecurVar`
 
-KeywordsVar
-	Used in FnExpr, NewInstanceExpr, Compiler.Compile1
-	Bound in FnExpr, NewInstanceExpr, Compiler.Compile
-	Set in Compiler.RegisterKeyword
+> Used in `RecurExpr`  
+Bound in `FnExpr`, `LetExpr`, `NewInstanceExpr`, `TryExpr`
 
-KeywordCallsitesVar
-	Used in FnExpr, NewInstanceExpr, InvokeExpr
-	Bound in FnExpr, NewInstanceExpr
-	Set in Compiler.RegisterKeywordCallsite
+* `VarsVar`
+> Used in `FnExpr`, `NewInstanceExpr`, `Compiler.Compile1`, `Compiler.RegisterVar`  
+Bound in `FnExpr`, `NewInstanceExpr`, `Compiler.Compile`  
+Set in `Compiler.RegisterVar`
 
-ProtocolCallsitesVar
-	Used in FnExpr, NewInstanceExpr, InvokeExpr
-	Bound in FnExpr, NewInstanceExpr
-	Set in Compiler.RegisterProtocolCallsite
+* `ConstantsVar`
 
-VarCallsitesVar
-	Used in FnExpr, NewInstanceExpr
-	Bound in FnExpr, NewInstanceExpr
-	Set in RegisterVarCallsite
+> Used in `FnExpr`, `NewInstanceExpr`. `Compiler.Compile1`, `Compiler.RegisterConstant`  
+Bound in `FnExpr`, `NewInstanceExpr`, `Compiler.Compile`,  
+Set in `Compiler.RegisterConstant`
 
-CompileStubSymVar
-	Used in HostExpr.MaybeType, Compiler.ResolveIn
-	Bound in NewInstanceExpr
+* `ConstantIdsVar`
+
+> Bound in `FnExpr`, `NewInstanceExpr`, `Compiler.Compile`  
+Set in `Compiler.RegisterConstant`
+
+* `KeywordsVar`
+
+> Used in `FnExpr`, `NewInstanceExpr`, `Compiler.Compile1`  
+Bound in `FnExpr`, `NewInstanceExpr`, `Compiler.Compile`  
+Set in `Compiler.RegisterKeyword`
+
+* `KeywordCallsitesVar`
+> Used in `FnExpr`, `NewInstanceExpr`, `InvokeExpr`  
+Bound in `FnExpr`, `NewInstanceExpr`  
+Set in `Compiler.RegisterKeywordCallsite`
+
+* `ProtocolCallsitesVar`
+> Used in `FnExpr`, `NewInstanceExpr`, `InvokeExpr`  
+Bound in `FnExpr`, `NewInstanceExpr`  
+Set in `Compiler.RegisterProtocolCallsite`
+
+* `VarCallsitesVar`
+
+> Used in `FnExpr`, `NewInstanceExpr`  
+Bound in `FnExpr`, `NewInstanceExpr`  
+Set in `RegisterVarCallsite`
+
+* `CompileStubSymVar`
+
+> Used in `HostExpr.MaybeType`, `Compiler.ResolveIn`  
+Bound in `NewInstanceExpr`
 
 CompileStubClassVar
 	Used in HostExpr.MaybeType, NewExpr.ComputeCtor, , Compiler.ResolveIn
