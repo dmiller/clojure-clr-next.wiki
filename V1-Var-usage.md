@@ -44,34 +44,31 @@ Many of the `Var`'s do not have names.  They are threadbound in various places, 
 * `SourceVar` = `*source-path*`
 
 > Not found in .clj code, despite having a name.  
-Used in DefExpr, HostExpr, InvokeExpr, RecurExpr, Compiler.AnalyzeSymbol  
+Used in `DefExpr`, `HostExpr`, `InvokeExpr`, `RecurExpr`, `Compiler.AnalyzeSymbol`  
 Bound in `Compiler.compile` and `Compiler.load`
 
-SourceFileVar = *file*
-	*file* used in clojure.core/throw-if, clojure.core/validate-fields  (error messages)
-	*file* bound in clojure.core/load-data-reader-file
-	Used in CaseExpr, DefExpr, InstanceFieldExpr, InstanceZeroArityCallExpr,
-		NewExpr, StaticMethodExpr, 
-Compiler.Analyze (error msg), Compiler.AnalyzeSeq (error msg),
-Reflector.MaybeReflectionWarn
-	Bound in Compiler.compile and Compiler.load
+* `SourceFileVar` = `*file*`
 
-LineVar
-	Used in DefExpr, Compiler.LineVarDeref
-	Bound in Compiler.eval, Compiler.Compile1, Compiler.AnalyzeSeq
-	Compiler.LineVarDeref used in DefExpr, Compiler.eval, Compiler.Compile1, 
-Compiler.Analyze (error msg), Compiler.AnalyzeSeq (error msg)
+> `*file*` used in `clojure.core/throw-if`, `clojure.core/validate-fields`  (error messages)  
+`*file*` bound in `clojure.core/load-data-reader-file`  
+Used in `CaseExpr`, `DefExpr`, `InstanceFieldExpr`, `InstanceZeroArityCallExpr`, `NewExpr`, `StaticMethodExpr`, `Compiler.Analyze` (error msg), `Compiler.AnalyzeSeq` (error msg), `Reflector.MaybeReflectionWarn`  
+Bound in `Compiler.compile` and `Compiler.load`
 
-ColumnVar
-	Similar to LineVar
+* `LineVar`
 
-SourceSpanVar
-	Used in CaseExpr, FnExpr, FnMethod, HostExpr, Ifxpr, InvokeExpr, NewExpr, 
-NewInstanceExpr, NewInstanceMethod, RecurExpr,
-Compiler.eval, Compiler.Compile1, Compiler.AnalyzeSymbol, 
-Compiler.AnalyzeSeq
+> Used in `DefExpr`, `Compiler.LineVarDeref` (and so used in many other places)  
+Bound in `Compiler.eval`, `Compiler.Compile1`, `Compiler.AnalyzeSeq`  
+`Compiler.LineVarDeref` used in `DefExpr`, `Compiler.eval`, `Compiler.Compile1`, `Compiler.Analyze` (error msg), `Compiler.AnalyzeSeq` (error msg)
 
-Bound in Compiler.eval, Compiler.Compile1, Compiler.AnalyzeSeq
+* `ColumnVar`
+
+> Similar to `LineVar`
+
+* `SourceSpanVar`
+
+> Used in `CaseExpr`, `FnExpr`, `FnMethod`, `HostExpr`, `IfExpr`, `InvokeExpr`, `NewExpr`, `NewInstanceExpr`, `NewInstanceMethod`, `RecurExpr`, `Compiler.eval`, `Compiler.Compile1`, `Compiler.AnalyzeSymbol`,
+`Compiler.AnalyzeSeq`  
+Bound in `Compiler.eval`, `Compiler.Compile1`, `Compiler.AnalyzeSeq`
 
 MethodVar
 Used in FnExpr, FnMethod, LetEsxpr, NewInstanceExpr, NewInstanceMethod, ObjMethod
