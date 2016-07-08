@@ -2,8 +2,6 @@
 
 Welcome to the clojure-clr-next wiki!
 
-## Table of Contents
-
 ### Outline of problem
 
 * [Scope](Scope)
@@ -16,5 +14,6 @@ Welcome to the clojure-clr-next wiki!
 
 ### Next compiler planning
 
+* [V2 compiler passes](https://github.com/dmiller/clojure-clr-next/wiki/V2-Compiler-Passes)
 * ...
 
