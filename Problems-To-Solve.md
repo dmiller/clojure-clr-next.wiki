@@ -31,7 +31,7 @@ We need a simplified type naming syntax that ties into `ns` form definitions, re
 
 ### Value types must be first-class
 
-For full efficiency, value types need to be first-class. This requires improved type flow analysis and better handling of value-type typed parameters.  (See below for primitive interfaces in relation to this.)  The Arcadia project has the most experience with these requirements.
+For full efficiency, value types need to be first-class. This requires improved type flow analysis and better handling of value-type typed parameters.  (See below for primitive interfaces in relation to this.)  The Arcadia project has the most experience with these requirements. The JVM compiler in many places hardcodes special cases and checks for the limited set of primitive types it supports. We should avoid doing this.
 
 ### Generic types must be first-class
 
@@ -44,7 +44,7 @@ They are just embarassing, a cheap concession to actual thought and reworking of
 
 ## Resolve some semantics issues
 
-Consider what auto-promotion to long means when we have ulongs for which it does not work.  Consider handling of all the unsigned integral types and decimals.  Make Char consistent (integral or not).  Make sure value types are properly handled anyplace primitive types are mentioned.
+Consider what auto-promotion to long means when we have ulongs for which it does not work.  Consider handling of all the unsigned integral types and decimals.  Make Char consistent (integral or not).  Make sure value types are properly handled any place primitive types are mentioned.
 
 ## Reconsider DLR usage
 
