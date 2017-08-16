@@ -52,4 +52,4 @@ The DLR serves several purposes.  One is the use of its mechanism for matching a
 
 ## Protocols top-to-bottom?
 
-ClojureScript did it.  Do we want to rework the guts to this extent?
+ClojureScript did it.  Do we want to rework the guts to this extent?  From the powers-that-be, this opinion was given: "I'd say the general consensus there is that protocols are a big win over the approach in the JVM impl. The JVM impl would likely be a lot cleaner (but potentially a lot slower) if we reworked to be more like ClojureScript."  Can we go with protocols and preserve performance?
